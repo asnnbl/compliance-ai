@@ -1,0 +1,35 @@
+# Секреты и конфигурация
+.env
+.env.local
+.env.*.local
+
+# Виртуальное окружение Python
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# База данных и сгенерированные индексы
+*.db
+*.sqlite
+*.sqlite3
+data/
+!data/.gitkeep
+
+# Загруженные пользователями документы и временные файлы экспорта
+uploads/
+exports/
+tmp/
+
+# Логи и системные файлы
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
