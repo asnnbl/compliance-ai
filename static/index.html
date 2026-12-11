@@ -3,25 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shakarim Compliance AI — Проверка документов на соответствие законодательству РК</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>Shakarim Compliance AI — Юридический комплаенс-анализ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">SC</div>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/>
+            <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </div>
         <div>
           <h1 class="brand-title">Shakarim Compliance AI</h1>
-          <p class="brand-subtitle">Юридический комплаенс-анализ проектов документов университета</p>
+          <p class="brand-subtitle">Интеллектуальная правовая экспертиза документов университета</p>
         </div>
       </div>
 
       <nav class="nav-tabs" role="tablist">
         <button class="nav-tab active" data-tab="check" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
           Проверка документов
         </button>
         <button class="nav-tab" data-tab="laws" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           База законов
         </button>
       </nav>
@@ -35,21 +48,55 @@
 
   <div class="disclaimer-bar" role="alert">
     <div class="container disclaimer-inner">
-      <span class="disclaimer-icon">⚖️</span>
+      <svg class="disclaimer-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <strong>Выводы ИИ требуют проверки юристом.</strong>
-      <span>Система опирается исключительно на нормативные акты из локальной базы и сверяет цитаты автоматически.</span>
+      <span>Анализ опирается исключительно на нормативные акты из локальной базы; каждая цитата сверяется программно.</span>
     </div>
   </div>
 
   <main class="container main-content">
     <!-- ==================== ВКЛАДКА 1: ПРОВЕРКА ДОКУМЕНТОВ ==================== -->
     <section id="tab-check" class="tab-panel active">
+      <!-- Компактная информационная лента шагов -->
+      <div class="steps-strip">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Загрузите проекты</strong>
+            <span>DOCX, PDF или текст (можно пакетом)</span>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Маскирование ПДн</strong>
+            <span>Скрытие ИИН, ФИО, счетов до ИИ</span>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Отчёт с цитатами</strong>
+            <span>Сверка с законами РК и экспорт DOCX</span>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-layout">
         <!-- Левая колонка: форма загрузки -->
         <div class="card upload-card">
           <div class="card-header">
-            <h2>Загрузка документов на проверку</h2>
-            <p class="muted">Поддерживаются DOCX, PDF или вставка текста. Можно загрузить несколько документов сразу для проверки перекрёстных противоречий.</p>
+            <div class="card-title-row">
+              <span class="icon-badge icon-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <div>
+                <h2>Загрузка документов на проверку</h2>
+                <p class="muted small">Приказы, трудовые и образовательные договоры, положения, регламенты. Поддерживается пакетная проверка противоречий.</p>
+              </div>
+            </div>
           </div>
 
           <form id="checkForm">
@@ -58,15 +105,17 @@
               <div class="dropzone" id="dropzone">
                 <input type="file" id="fileInput" name="files" accept=".docx,.pdf,.txt" multiple />
                 <div class="dropzone-content">
-                  <div class="dropzone-icon">📄</div>
-                  <div><strong>Нажмите для выбора</strong> или перетащите файлы сюда</div>
-                  <div class="muted small">Можно выбрать сразу несколько файлов (приказ, договор, положение)</div>
+                  <div class="dropzone-icon-wrap">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                  </div>
+                  <div class="dropzone-title"><strong>Выберите файлы</strong> или перетащите их в эту область</div>
+                  <div class="muted small">DOCX, PDF · Можно выбрать несколько документов одновременно</div>
                 </div>
               </div>
               <ul id="selectedFilesList" class="file-list"></ul>
             </div>
 
-            <div class="divider"><span>или вставьте текст вручную</span></div>
+            <div class="divider"><span>или вставьте текст документа вручную</span></div>
 
             <div class="form-group">
               <label for="pastedTitle">Название документа (необязательно)</label>
@@ -75,18 +124,23 @@
 
             <div class="form-group">
               <label for="pastedText">Текст документа</label>
-              <textarea id="pastedText" rows="7" placeholder="Вставьте пункты проекта приказа, договора или регламента..."></textarea>
+              <textarea id="pastedText" rows="6" placeholder="Вставьте пронумерованные пункты проекта приказа, договора или академического регламента..."></textarea>
             </div>
 
             <div class="security-note">
-              🔒 Перед отправкой в ИИ система автоматически маскирует ИИН, телефоны, email, ФИО и номера счетов. Нажмите «Предпросмотр маскирования ПДн», чтобы увидеть точный текст, который будет отправлен.
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div>
+                <strong>Защита персональных данных:</strong> перед отправкой в ИИ автоматически маскируются ИИН, телефоны, email, ФИО и номера счетов. Нажмите «Предпросмотр маскирования ПДн», чтобы проверить точный текст до отправки.
+              </div>
             </div>
 
             <div class="action-row">
               <button type="button" id="btnPreviewPii" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 1. Предпросмотр маскирования ПДн
               </button>
-              <button type="submit" id="btnStartCheck" class="btn btn-primary">
+              <button type="submit" id="btnStartCheck" class="btn btn-primary btn-glow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 2. Запустить проверку
               </button>
             </div>
@@ -106,8 +160,13 @@
         <!-- Правая колонка: история последних проверок -->
         <aside class="card history-card">
           <div class="card-header row-between">
-            <h2>Последние проверки</h2>
-            <button type="button" id="btnRefreshHistory" class="btn btn-ghost small">Обновить</button>
+            <div class="card-title-row">
+              <span class="icon-badge icon-slate">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <h2>Последние проверки</h2>
+            </div>
+            <button type="button" id="btnRefreshHistory" class="btn btn-ghost btn-sm">Обновить</button>
           </div>
           <div id="historyList" class="history-list">
             <p class="muted small">Пока нет выполненных проверок.</p>
@@ -120,7 +179,7 @@
         <div class="row-between">
           <div>
             <h3 id="progressTitle">Выполняется проверка...</h3>
-            <p id="progressMessage" class="muted">Подготовка к анализу...</p>
+            <p id="progressMessage" class="muted small">Подготовка к анализу...</p>
           </div>
           <span id="progressPercent" class="progress-percent">0%</span>
         </div>
@@ -137,14 +196,16 @@
               <h2 id="resultTitle">Результаты проверки</h2>
               <span id="resultModeBadge" class="badge badge-info hidden"></span>
             </div>
-            <p id="resultMeta" class="muted small"></p>
+            <p id="resultMeta" class="muted small" style="margin:4px 0 0 0;"></p>
           </div>
           <div class="export-actions">
-            <button type="button" id="btnShowSentMasked" class="btn btn-ghost">
-              🔒 Что отправлено в ИИ
+            <button type="button" id="btnShowSentMasked" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Что отправлено в ИИ
             </button>
             <a id="btnExportDocx" href="#" class="btn btn-primary">
-              📥 Экспорт отчёта в DOCX
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Экспорт отчёта в DOCX
             </a>
           </div>
         </div>
@@ -175,11 +236,11 @@
           <table class="findings-table" id="findingsTable">
             <thead>
               <tr>
-                <th style="width: 14%;">Пункт документа</th>
+                <th style="width: 15%;">Пункт документа</th>
                 <th style="width: 15%;">Акт и статья</th>
-                <th style="width: 22%;">Дословная цитата из базы</th>
+                <th style="width: 23%;">Дословная цитата из базы</th>
                 <th style="width: 9%;">Риск</th>
-                <th style="width: 28%;">Объяснение и предлагаемая редакция</th>
+                <th style="width: 26%;">Объяснение и предлагаемая редакция</th>
                 <th style="width: 12%;">Решение юриста</th>
               </tr>
             </thead>
@@ -197,11 +258,16 @@
       <div class="grid-layout">
         <div class="card">
           <div class="card-header row-between">
-            <div>
-              <h2>Нормативные правовые акты в базе</h2>
-              <p class="muted small">Единственный источник норм для проверки документов. Нажмите на акт, чтобы просмотреть статьи.</p>
+            <div class="card-title-row">
+              <span class="icon-badge icon-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <div>
+                <h2>Нормативные правовые акты в базе</h2>
+                <p class="muted small">Единственный источник норм для проверки документов. Выберите акт, чтобы открыть список статей.</p>
+              </div>
             </div>
-            <button type="button" id="btnReloadActs" class="btn btn-ghost small">Обновить</button>
+            <button type="button" id="btnReloadActs" class="btn btn-ghost btn-sm">Обновить</button>
           </div>
           <div id="actsList" class="acts-grid">
             <p class="muted">Загрузка списка актов...</p>
@@ -210,8 +276,15 @@
 
         <aside class="card">
           <div class="card-header">
-            <h2>Добавить новый акт</h2>
-            <p class="muted small">Загрузите PDF или DOCX (например, приказ МНВО РК или внутренний стандарт) для включения в базу поиска.</p>
+            <div class="card-title-row">
+              <span class="icon-badge icon-indigo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+              <div>
+                <h2>Добавить новый акт</h2>
+                <p class="muted small">PDF или DOCX (например, приказ МНВО РК)</p>
+              </div>
+            </div>
           </div>
           <form id="uploadActForm">
             <div class="form-group">
@@ -235,7 +308,7 @@
       </div>
 
       <!-- Список статей выбранного акта -->
-      <section id="actArticlesCard" class="card hidden">
+      <section id="actArticlesCard" class="card hidden" style="margin-top: 20px;">
         <div class="card-header row-between wrap">
           <div>
             <h2 id="selectedActTitle">Статьи акта</h2>
@@ -257,7 +330,7 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <div id="modalActName" class="muted small"></div>
+          <div id="modalActName" class="modal-eyebrow"></div>
           <h2 id="modalArticleTitle">Статья</h2>
           <div id="modalArticlePath" class="muted small"></div>
         </div>
@@ -298,6 +371,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=2"></script>
 </body>
 </html>
