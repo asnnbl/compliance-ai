@@ -27,7 +27,7 @@ LOCAL_LLM_API_KEY = os.getenv("LOCAL_LLM_API_KEY", "local").strip()
 
 # Модель эмбеддингов (локальная, мультиязычная)
 EMBEDDING_MODEL_NAME = os.getenv(
-    "EMBEDDING_MODEL_NAME", "intfloat/multilingual-e5-small"
+    "EMBEDDING_MODEL_NAME", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 ).strip()
 
 APP_HOST = os.getenv("APP_HOST", "127.0.0.1").strip()
