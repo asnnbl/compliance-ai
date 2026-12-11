@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shakarim Compliance AI — Проверка документов на соответствие законодательству РК</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">SC</div>
+        <div>
+          <h1 class="brand-title">Shakarim Compliance AI</h1>
+          <p class="brand-subtitle">Юридический комплаенс-анализ проектов документов университета</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="check" role="tab" aria-selected="true">
+          Проверка документов
+        </button>
+        <button class="nav-tab" data-tab="laws" role="tab" aria-selected="false">
+          База законов
+        </button>
+      </nav>
+
+      <div class="status-pill" id="systemStatus" title="Статус базы и модели ИИ">
+        <span class="status-dot"></span>
+        <span id="systemStatusText">Загрузка...</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-bar" role="alert">
+    <div class="container disclaimer-inner">
+      <span class="disclaimer-icon">⚖️</span>
+      <strong>Выводы ИИ требуют проверки юристом.</strong>
+      <span>Система опирается исключительно на нормативные акты из локальной базы и сверяет цитаты автоматически.</span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- ==================== ВКЛАДКА 1: ПРОВЕРКА ДОКУМЕНТОВ ==================== -->
+    <section id="tab-check" class="tab-panel active">
+      <div class="grid-layout">
+        <!-- Левая колонка: форма загрузки -->
+        <div class="card upload-card">
+          <div class="card-header">
+            <h2>Загрузка документов на проверку</h2>
+            <p class="muted">Поддерживаются DOCX, PDF или вставка текста. Можно загрузить несколько документов сразу для проверки перекрёстных противоречий.</p>
+          </div>
+
+          <form id="checkForm">
+            <div class="form-group">
+              <label for="fileInput">Файлы документов (DOCX, PDF)</label>
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="fileInput" name="files" accept=".docx,.pdf,.txt" multiple />
+                <div class="dropzone-content">
+                  <div class="dropzone-icon">📄</div>
+                  <div><strong>Нажмите для выбора</strong> или перетащите файлы сюда</div>
+                  <div class="muted small">Можно выбрать сразу несколько файлов (приказ, договор, положение)</div>
+                </div>
+              </div>
+              <ul id="selectedFilesList" class="file-list"></ul>
+            </div>
+
+            <div class="divider"><span>или вставьте текст вручную</span></div>
+
+            <div class="form-group">
+              <label for="pastedTitle">Название документа (необязательно)</label>
+              <input type="text" id="pastedTitle" placeholder="Например: Проект трудового договора ППС № 12" />
+            </div>
+
+            <div class="form-group">
+              <label for="pastedText">Текст документа</label>
+              <textarea id="pastedText" rows="7" placeholder="Вставьте пункты проекта приказа, договора или регламента..."></textarea>
+            </div>
+
+            <div class="security-note">
+              🔒 Перед отправкой в ИИ система автоматически маскирует ИИН, телефоны, email, ФИО и номера счетов. Нажмите «Предпросмотр маскирования ПДн», чтобы увидеть точный текст, который будет отправлен.
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="btnPreviewPii" class="btn btn-secondary">
+                1. Предпросмотр маскирования ПДн
+              </button>
+              <button type="submit" id="btnStartCheck" class="btn btn-primary">
+                2. Запустить проверку
+              </button>
+            </div>
+          </form>
+
+          <!-- Блок предпросмотра маскирования ПДн -->
+          <div id="piiPreviewBox" class="pii-box hidden">
+            <div class="pii-header">
+              <h3>Предпросмотр текста, отправляемого в ИИ</h3>
+              <button type="button" id="btnClosePii" class="btn-icon" title="Скрыть">✕</button>
+            </div>
+            <div id="piiStatsRow" class="pii-stats"></div>
+            <div id="piiDocsContainer" class="pii-docs"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: история последних проверок -->
+        <aside class="card history-card">
+          <div class="card-header row-between">
+            <h2>Последние проверки</h2>
+            <button type="button" id="btnRefreshHistory" class="btn btn-ghost small">Обновить</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="muted small">Пока нет выполненных проверок.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Прогресс проверки -->
+      <section id="progressSection" class="card progress-card hidden">
+        <div class="row-between">
+          <div>
+            <h3 id="progressTitle">Выполняется проверка...</h3>
+            <p id="progressMessage" class="muted">Подготовка к анализу...</p>
+          </div>
+          <span id="progressPercent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Результаты проверки -->
+      <section id="resultsSection" class="card results-card hidden">
+        <div class="results-header">
+          <div>
+            <div class="row-gap">
+              <h2 id="resultTitle">Результаты проверки</h2>
+              <span id="resultModeBadge" class="badge badge-info hidden"></span>
+            </div>
+            <p id="resultMeta" class="muted small"></p>
+          </div>
+          <div class="export-actions">
+            <button type="button" id="btnShowSentMasked" class="btn btn-ghost">
+              🔒 Что отправлено в ИИ
+            </button>
+            <a id="btnExportDocx" href="#" class="btn btn-primary">
+              📥 Экспорт отчёта в DOCX
+            </a>
+          </div>
+        </div>
+
+        <!-- Сводка цифр -->
+        <div id="summaryCards" class="summary-grid"></div>
+
+        <!-- Фильтры -->
+        <div class="filter-bar">
+          <div class="filter-group" id="riskFilters">
+            <span class="filter-label">Уровень риска:</span>
+            <button class="chip active" data-risk="all">Все</button>
+            <button class="chip chip-high" data-risk="высокий">Высокий</button>
+            <button class="chip chip-medium" data-risk="средний">Средний</button>
+            <button class="chip chip-low" data-risk="низкий">Низкий</button>
+          </div>
+          <div class="filter-group" id="typeFilters">
+            <span class="filter-label">Категория:</span>
+            <button class="chip active" data-type="all">Все</button>
+            <button class="chip" data-type="law_violation">Нормы РК</button>
+            <button class="chip" data-type="contradiction">Противоречия</button>
+            <button class="chip" data-type="no_basis">Нет основания</button>
+          </div>
+        </div>
+
+        <!-- Таблица замечаний -->
+        <div class="table-wrap">
+          <table class="findings-table" id="findingsTable">
+            <thead>
+              <tr>
+                <th style="width: 14%;">Пункт документа</th>
+                <th style="width: 15%;">Акт и статья</th>
+                <th style="width: 22%;">Дословная цитата из базы</th>
+                <th style="width: 9%;">Риск</th>
+                <th style="width: 28%;">Объяснение и предлагаемая редакция</th>
+                <th style="width: 12%;">Решение юриста</th>
+              </tr>
+            </thead>
+            <tbody id="findingsBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyFindingsMsg" class="empty-state hidden">
+          По выбранным фильтрам замечаний нет.
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 2: БАЗА ЗАКОНОВ ==================== -->
+    <section id="tab-laws" class="tab-panel">
+      <div class="grid-layout">
+        <div class="card">
+          <div class="card-header row-between">
+            <div>
+              <h2>Нормативные правовые акты в базе</h2>
+              <p class="muted small">Единственный источник норм для проверки документов. Нажмите на акт, чтобы просмотреть статьи.</p>
+            </div>
+            <button type="button" id="btnReloadActs" class="btn btn-ghost small">Обновить</button>
+          </div>
+          <div id="actsList" class="acts-grid">
+            <p class="muted">Загрузка списка актов...</p>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <h2>Добавить новый акт</h2>
+            <p class="muted small">Загрузите PDF или DOCX (например, приказ МНВО РК или внутренний стандарт) для включения в базу поиска.</p>
+          </div>
+          <form id="uploadActForm">
+            <div class="form-group">
+              <label for="actDocType">Тип документа</label>
+              <select id="actDocType">
+                <option value="order">Приказ МНВО РК / НПА</option>
+                <option value="law">Закон / Кодекс РК</option>
+                <option value="regulation">Внутренний регламент университета</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="actFileInput">Файл (PDF или DOCX)</label>
+              <input type="file" id="actFileInput" accept=".pdf,.docx" required />
+            </div>
+            <button type="submit" id="btnUploadAct" class="btn btn-primary full-width">
+              Загрузить и проиндексировать
+            </button>
+            <div id="uploadActStatus" class="upload-status hidden"></div>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Список статей выбранного акта -->
+      <section id="actArticlesCard" class="card hidden">
+        <div class="card-header row-between wrap">
+          <div>
+            <h2 id="selectedActTitle">Статьи акта</h2>
+            <p id="selectedActMeta" class="muted small"></p>
+          </div>
+          <div class="search-box">
+            <input type="text" id="articleSearchInput" placeholder="Поиск по номеру или тексту статьи..." />
+            <button type="button" id="btnArticleSearch" class="btn btn-secondary">Найти</button>
+          </div>
+        </div>
+        <div id="articlesList" class="articles-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ПОЛНОГО ТЕКСТА СТАТЬИ ==================== -->
+  <div id="articleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalArticleTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalActName" class="muted small"></div>
+          <h2 id="modalArticleTitle">Статья</h2>
+          <div id="modalArticlePath" class="muted small"></div>
+        </div>
+        <button type="button" id="btnCloseModal" class="btn-icon" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalDeferredWarning" class="warning-banner hidden"></div>
+        <div id="modalExcludedBanner" class="excluded-banner hidden">
+          Данная статья исключена из действующей редакции акта.
+        </div>
+        <div id="modalArticleText" class="article-fulltext"></div>
+        <details id="modalNotesSection" class="notes-details hidden">
+          <summary>История изменений и сноски (не является текстом нормы)</summary>
+          <pre id="modalNotesText" class="notes-pre"></pre>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <span id="modalPages" class="muted small"></span>
+        <button type="button" id="btnCloseModalFooter" class="btn btn-secondary">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра замаскированного текста завершённой проверки -->
+  <div id="maskedModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="maskedModalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>Текст, отправленный в ИИ (с маскированием ПДн)</h2>
+        <button type="button" id="btnCloseMaskedModal" class="btn-icon" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="maskedModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" id="btnCloseMaskedModalFooter" class="btn btn-secondary">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
