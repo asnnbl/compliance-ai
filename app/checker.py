@@ -289,7 +289,7 @@ def _offline_check_clause(clause: DocClause, fragments: List[dict]) -> dict:
             "Перенести дату расторжения трудового договора на период после выхода работника из отпуска или окончания временной нетрудоспособности (п. 1 ст. 54 ТК РК).",
         )
 
-    if re.search(r"(?:дисциплинарн\w*\s+взыскан|выговор|замечан)[^.\n]{0,70}?(?:без\s+запроса\s+объясн|без\s+письменн\w*\s+объясн|не\s+требуется\s+объясн)", low):
+    if re.search(r"(?:дисциплинарн\w*\s+взыскан|выговор|замечан)[^.\n]{0,70}?(?:без\s+запроса\s+объясн|без\s+истребован\w*\s+письменн\w*\s+объясн|без\s+письменн\w*\s+объясн|не\s+требуется\s+объясн)", low):
         add_rule_finding(
             "трудовой", "65", "2", "обязан затребовать от работника объяснение в письменной форме",
             "высокий",
@@ -351,7 +351,7 @@ def _offline_check_clause(clause: DocClause, fragments: List[dict]) -> dict:
                 "При поэтапной оплате обучения стоимость может изменяться не более одного раза в год (в случае увеличения зарплаты и с учётом индекса инфляции).",
                 "Ограничить пересмотр стоимости обучения при поэтапной оплате не более одного раза в год с учётом индекса инфляции (п. 6 ст. 63 Закона РК «Об образовании»).",
             )
-        if "единовременн" in low and re.search(r"(?:может\s+быть\s+увеличен|вправе\s+повыс|пересматрива)", low):
+        if "единовременн" in low and re.search(r"(?:может\s+быть\s+увеличен|вправе\s+повыс|пересматрива|подлеж\w*\s+[^.\n]{0,25}?(?:повышен|увеличен))", low):
             add_rule_finding(
                 "образовании", "63", "6", "сумма оплаты является неизменной до окончания срока обучения",
                 "высокий",
@@ -369,7 +369,7 @@ def _offline_check_clause(clause: DocClause, fragments: List[dict]) -> dict:
         )
 
     # 14. Годовая учебная нагрузка ППС > 2/3 рабочего времени (Закон об образовании ст. 52 п. 7)
-    m_load = re.search(r"(?:учебн\w*\s+нагрузк\w*|нагрузк\w*\s+ппс)[^.\n]{0,60}?(\d{2,3})\s*%", low)
+    m_load = re.search(r"(?:учебн\w*\s+нагрузк\w*|нагрузк\w*\s+ппс)[^.\n]{0,60}?(\d{2,3})\s*(?:%|процент)", low)
     if m_load and int(m_load.group(1)) > 67:
         add_rule_finding(
             "образовании", "52", "7", "не должна превышать две трети годового рабочего времени",
@@ -409,10 +409,10 @@ def _offline_check_clause(clause: DocClause, fragments: List[dict]) -> dict:
     if findings:
         return {"status": "violation", "reason": "", "findings": findings}
 
-    # Проверяем релевантность найденных норм: если max vec_score < 0.45 и bm25 == 0 -> «в базе нет основания»
+    # Проверяем релевантность найденных норм: если max vec_score < 0.55 и bm25 < 6.0 -> «в базе нет основания»
     top_vec = max((f.get("vec_score", 0.0) for f in fragments), default=0.0)
     top_bm25 = max((f.get("bm25_score", 0.0) for f in fragments), default=0.0)
-    if top_vec < 0.48 and top_bm25 < 4.0:
+    if top_vec < 0.55 and top_bm25 < 6.0:
         return {"status": "no_basis", "reason": "в базе нет основания", "findings": []}
 
     return {"status": "compliant", "reason": "В демо-режиме противоречий по ключевым правилам не выявлено (для глубокого анализа подключите Gemini API в .env).", "findings": []}
@@ -431,7 +431,7 @@ def _offline_check_contradictions(all_clauses: List[DocClause]) -> List[dict]:
 
     for cl in all_clauses:
         low = cl.text.lower()
-        m_vac = re.search(r"отпуск[^.\n]{0,60}?(\d{1,2})\s*календарн\w*\s*дн", low)
+        m_vac = re.search(r"отпуск[^.\n]{0,85}?(\d{1,2})\s*календарн\w*\s*дн", low)
         if m_vac and "без сохранения" not in low and "част" not in low:
             metrics["отпуск (дней)"].append((cl.doc_name, cl.clause_num, int(m_vac.group(1)), cl.text[:160]))
         m_prob = re.search(r"испытательн\w*\s+срок[^.\n]{0,50}?(\d{1,2})\s*(?:месяц|мес\.?)", low)
@@ -447,28 +447,32 @@ def _offline_check_contradictions(all_clauses: List[DocClause]) -> List[dict]:
     for metric_name, entries in metrics.items():
         if len(entries) < 2:
             continue
-        vals = {e[2] for e in entries}
-        if len(vals) > 1:
-            first = entries[0]
-            for other in entries[1:]:
-                if other[2] != first[2]:
-                    scope = "internal" if first[0] == other[0] else "cross_document"
-                    contradictions.append(
-                        {
-                            "scope": scope,
-                            "doc_name": first[0],
-                            "doc_clause": first[1],
-                            "conflict_with": f"{other[0]}, п. {other[1]}",
-                            "risk_level": "средний",
-                            "explanation": (
-                                f"Обнаружено расхождение по параметру «{metric_name}»: "
-                                f"в «{first[0]}» (п. {first[1]}) указано {first[2]}, "
-                                f"тогда как в «{other[0]}» (п. {other[1]}) указано {other[2]}."
-                            ),
-                            "suggested_revision": f"Привести значение параметра «{metric_name}» к единому значению, соответствующему законодательству РК.",
-                        }
-                    )
-                    break
+        seen_scopes = set()
+        for i in range(len(entries)):
+            for j in range(i + 1, len(entries)):
+                first, other = entries[i], entries[j]
+                if other[2] == first[2]:
+                    continue
+                scope = "internal" if first[0] == other[0] else "cross_document"
+                key = (scope, first[0], other[0])
+                if key in seen_scopes:
+                    continue
+                seen_scopes.add(key)
+                contradictions.append(
+                    {
+                        "scope": scope,
+                        "doc_name": first[0],
+                        "doc_clause": first[1],
+                        "conflict_with": f"{other[0]}, п. {other[1]}",
+                        "risk_level": "средний",
+                        "explanation": (
+                            f"Обнаружено расхождение по параметру «{metric_name}»: "
+                            f"в «{first[0]}» (п. {first[1]}) указано {first[2]}, "
+                            f"тогда как в «{other[0]}» (п. {other[1]}) указано {other[2]}."
+                        ),
+                        "suggested_revision": f"Привести значение параметра «{metric_name}» к единому значению, соответствующему законодательству РК.",
+                    }
+                )
 
     return contradictions
 
