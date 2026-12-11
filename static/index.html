@@ -3,122 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shakarim Compliance AI — Юридический комплаенс-анализ</title>
+  <title>Shakarim University 1934 · Правовая экспертиза документов</title>
+  <link rel="icon" type="image/png" href="/static/assets/shakarim-logo-blue.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18"/>
-            <path d="M5 7h14"/>
-            <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/>
-            <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/>
-            <path d="M8 21h8"/>
-          </svg>
+        <img
+          src="/static/assets/shakarim-logo-white.png"
+          alt="Shakarim University 1934"
+          class="brand-logo-img"
+        />
+        <div class="shakarim-logo2" aria-label="Shakarim University 1934">
+          <div class="logo2-wordmark">SHAKARIM&nbsp;&nbsp;UNIVERSITY</div>
+          <div class="logo2-ornament" aria-hidden="true">
+            <span class="logo2-line logo2-line-left"></span>
+            <span class="logo2-diamond"></span>
+            <span class="logo2-line logo2-line-right"></span>
+          </div>
+          <div class="logo2-year">1934</div>
         </div>
-        <div>
-          <h1 class="brand-title">Shakarim Compliance AI</h1>
-          <p class="brand-subtitle">Интеллектуальная правовая экспертиза документов университета</p>
+        <div class="brand-divider" aria-hidden="true"></div>
+        <div class="brand-system">
+          <span class="brand-system-kicker">Compliance</span>
+          <span class="brand-system-sub">Правовая экспертиза</span>
         </div>
       </div>
 
-      <nav class="nav-tabs" role="tablist">
+      <nav class="nav-tabs" role="tablist" aria-label="Разделы системы">
         <button class="nav-tab active" data-tab="check" role="tab" aria-selected="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-          Проверка документов
+          <span class="nav-index">01</span>
+          Экспертиза документов
         </button>
         <button class="nav-tab" data-tab="laws" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          База законов
+          <span class="nav-index">02</span>
+          Свод законов РК
         </button>
       </nav>
 
-      <div class="status-pill" id="systemStatus" title="Статус базы и модели ИИ">
+      <div class="status-pill" id="systemStatus" title="Статус базы нормативных актов и модели">
         <span class="status-dot"></span>
-        <span id="systemStatusText">Загрузка...</span>
+        <span id="systemStatusText">Инициализация...</span>
       </div>
     </div>
   </header>
 
   <div class="disclaimer-bar" role="alert">
     <div class="container disclaimer-inner">
-      <svg class="disclaimer-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <strong>Выводы ИИ требуют проверки юристом.</strong>
-      <span>Анализ опирается исключительно на нормативные акты из локальной базы; каждая цитата сверяется программно.</span>
+      <span class="disclaimer-tag">Правовой статус</span>
+      <p class="disclaimer-copy">
+        <strong>Выводы системы требуют утверждения юристом.</strong>
+        <span>Экспертиза опирается исключительно на нормативные акты локального свода; каждая цитата сверяется программно.</span>
+      </p>
     </div>
   </div>
 
   <main class="container main-content">
     <!-- ==================== ВКЛАДКА 1: ПРОВЕРКА ДОКУМЕНТОВ ==================== -->
     <section id="tab-check" class="tab-panel active">
-      <!-- Компактная информационная лента шагов -->
-      <div class="steps-strip">
-        <div class="step-item">
-          <span class="step-num">1</span>
-          <div>
-            <strong>Загрузите проекты</strong>
-            <span>DOCX, PDF или текст (можно пакетом)</span>
+      <!-- Фирменная синяя заглавная панель в стиле обложки брендбука Shakarim University -->
+      <div class="exhibit-banner">
+        <img
+          src="/static/assets/shakarim-logo-white.png"
+          alt=""
+          aria-hidden="true"
+          class="exhibit-watermark"
+        />
+        <div class="exhibit-banner-top">
+          <div class="exhibit-title-block">
+            <div class="section-eyebrow section-eyebrow-light">Раздел 01 · Академическая добросовестность и право</div>
+            <h2 class="display-title display-title-light">Экспертиза проектов нормативных документов</h2>
+            <p class="display-lead display-lead-light">Приказы, трудовые и образовательные договоры, положения и регламенты НАО «Университет имени Шакарима».</p>
           </div>
+          <div class="exhibit-banner-num" aria-hidden="true">01</div>
         </div>
-        <div class="step-arrow" aria-hidden="true">→</div>
-        <div class="step-item">
-          <span class="step-num">2</span>
-          <div>
-            <strong>Маскирование ПДн</strong>
-            <span>Скрытие ИИН, ФИО, счетов до ИИ</span>
-          </div>
+
+        <div class="brandbook-section-rule brandbook-section-rule-light" aria-hidden="true">
+          <span class="bsr-line"></span>
+          <span class="bsr-dots"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="step-arrow" aria-hidden="true">→</div>
-        <div class="step-item">
-          <span class="step-num">3</span>
-          <div>
-            <strong>Отчёт с цитатами</strong>
-            <span>Сверка с законами РК и экспорт DOCX</span>
-          </div>
-        </div>
+
+        <ol class="steps-strip" aria-label="Этапы экспертизы">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <strong>Передача проектов</strong>
+              <span>DOCX, PDF или текст — по одному или пакетом</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <strong>Обезличивание ПДн</strong>
+              <span>Скрытие ИИН, ФИО и счетов до анализа</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <strong>Заключение с цитатами</strong>
+              <span>Сверка по своду РК и выгрузка в DOCX</span>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div class="grid-layout">
         <!-- Левая колонка: форма загрузки -->
         <div class="card upload-card">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="icon-badge icon-blue">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              </span>
-              <div>
-                <h2>Загрузка документов на проверку</h2>
-                <p class="muted small">Приказы, трудовые и образовательные договоры, положения, регламенты. Поддерживается пакетная проверка противоречий.</p>
-              </div>
+          <div class="card-header row-between">
+            <div>
+              <div class="card-eyebrow">Подача материалов</div>
+              <h3>Загрузка документов на экспертизу</h3>
+              <p class="muted small">Поддерживается пакетная проверка нескольких документов на внутренние и междокументные противоречия.</p>
             </div>
+            <img
+              src="/static/assets/shakarim-logo-blue.png"
+              alt="Shakarim University"
+              class="card-emblem-blue"
+            />
           </div>
 
           <form id="checkForm">
             <div class="form-group">
-              <label for="fileInput">Файлы документов (DOCX, PDF)</label>
+              <label for="fileInput">Файлы документов (DOCX, PDF, TXT)</label>
               <div class="dropzone" id="dropzone">
                 <input type="file" id="fileInput" name="files" accept=".docx,.pdf,.txt" multiple />
                 <div class="dropzone-content">
-                  <div class="dropzone-icon-wrap">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                  <div class="dropzone-icon-wrap" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
                   </div>
-                  <div class="dropzone-title"><strong>Выберите файлы</strong> или перетащите их в эту область</div>
-                  <div class="muted small">DOCX, PDF · Можно выбрать несколько документов одновременно</div>
+                  <div class="dropzone-title">Поместите документы в эту область или выберите файлы</div>
+                  <div class="muted small">Форматы DOCX, PDF · Допускается одновременная загрузка пакета</div>
                 </div>
               </div>
               <ul id="selectedFilesList" class="file-list"></ul>
             </div>
 
-            <div class="divider"><span>или вставьте текст документа вручную</span></div>
+            <div class="divider"><span>или введите текст документа вручную</span></div>
 
             <div class="form-group">
-              <label for="pastedTitle">Название документа (необязательно)</label>
+              <label for="pastedTitle">Наименование документа <span class="label-opt">(необязательно)</span></label>
               <input type="text" id="pastedTitle" placeholder="Например: Проект трудового договора ППС № 12" />
             </div>
 
@@ -128,20 +158,20 @@
             </div>
 
             <div class="security-note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               <div>
-                <strong>Защита персональных данных:</strong> перед отправкой в ИИ автоматически маскируются ИИН, телефоны, email, ФИО и номера счетов. Нажмите «Предпросмотр маскирования ПДн», чтобы проверить точный текст до отправки.
+                <strong>Конфиденциальность и защита ПДн:</strong> перед анализом автоматически маскируются ИИН, телефоны, электронные адреса, ФИО и номера счетов. Используйте предпросмотр, чтобы убедиться в корректности обезличивания.
               </div>
             </div>
 
             <div class="action-row">
               <button type="button" id="btnPreviewPii" class="btn btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                1. Предпросмотр маскирования ПДн
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Предпросмотр маскирования ПДн</span>
               </button>
-              <button type="submit" id="btnStartCheck" class="btn btn-primary btn-glow">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                2. Запустить проверку
+              <button type="submit" id="btnStartCheck" class="btn btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span>Запустить экспертизу</span>
               </button>
             </div>
           </form>
@@ -149,7 +179,10 @@
           <!-- Блок предпросмотра маскирования ПДн -->
           <div id="piiPreviewBox" class="pii-box hidden">
             <div class="pii-header">
-              <h3>Предпросмотр текста, отправляемого в ИИ</h3>
+              <div>
+                <div class="card-eyebrow">Контроль обезличивания</div>
+                <h3>Текст, передаваемый на анализ</h3>
+              </div>
               <button type="button" id="btnClosePii" class="btn-icon" title="Скрыть">✕</button>
             </div>
             <div id="piiStatsRow" class="pii-stats"></div>
@@ -157,19 +190,17 @@
           </div>
         </div>
 
-        <!-- Правая колонка: история последних проверок -->
+        <!-- Правая колонка: журнал последних проверок -->
         <aside class="card history-card">
           <div class="card-header row-between">
-            <div class="card-title-row">
-              <span class="icon-badge icon-slate">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </span>
-              <h2>Последние проверки</h2>
+            <div>
+              <div class="card-eyebrow">Архив</div>
+              <h3>Журнал экспертиз</h3>
             </div>
             <button type="button" id="btnRefreshHistory" class="btn btn-ghost btn-sm">Обновить</button>
           </div>
           <div id="historyList" class="history-list">
-            <p class="muted small">Пока нет выполненных проверок.</p>
+            <p class="muted small">Выполненных экспертиз пока нет.</p>
           </div>
         </aside>
       </div>
@@ -178,6 +209,7 @@
       <section id="progressSection" class="card progress-card hidden">
         <div class="row-between">
           <div>
+            <div class="card-eyebrow">Выполнение экспертизы</div>
             <h3 id="progressTitle">Выполняется проверка...</h3>
             <p id="progressMessage" class="muted small">Подготовка к анализу...</p>
           </div>
@@ -191,21 +223,29 @@
       <!-- Результаты проверки -->
       <section id="resultsSection" class="card results-card hidden">
         <div class="results-header">
-          <div>
-            <div class="row-gap">
-              <h2 id="resultTitle">Результаты проверки</h2>
-              <span id="resultModeBadge" class="badge badge-info hidden"></span>
+          <div class="results-title-wrap">
+            <img
+              src="/static/assets/shakarim-logo-blue.png"
+              alt="Shakarim University"
+              class="card-emblem-blue"
+            />
+            <div>
+              <div class="card-eyebrow">Заключение экспертизы · Shakarim University</div>
+              <div class="row-gap">
+                <h2 id="resultTitle" class="results-title">Результаты проверки</h2>
+                <span id="resultModeBadge" class="badge badge-info hidden"></span>
+              </div>
+              <p id="resultMeta" class="muted small" style="margin:6px 0 0 0;"></p>
             </div>
-            <p id="resultMeta" class="muted small" style="margin:4px 0 0 0;"></p>
           </div>
           <div class="export-actions">
             <button type="button" id="btnShowSentMasked" class="btn btn-secondary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Что отправлено в ИИ
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Обезличенный текст</span>
             </button>
             <a id="btnExportDocx" href="#" class="btn btn-primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Экспорт отчёта в DOCX
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Экспорт заключения (DOCX)</span>
             </a>
           </div>
         </div>
@@ -216,14 +256,14 @@
         <!-- Фильтры -->
         <div class="filter-bar">
           <div class="filter-group" id="riskFilters">
-            <span class="filter-label">Уровень риска:</span>
+            <span class="filter-label">Уровень риска</span>
             <button class="chip active" data-risk="all">Все</button>
             <button class="chip chip-high" data-risk="высокий">Высокий</button>
             <button class="chip chip-medium" data-risk="средний">Средний</button>
             <button class="chip chip-low" data-risk="низкий">Низкий</button>
           </div>
           <div class="filter-group" id="typeFilters">
-            <span class="filter-label">Категория:</span>
+            <span class="filter-label">Категория</span>
             <button class="chip active" data-type="all">Все</button>
             <button class="chip" data-type="law_violation">Нормы РК</button>
             <button class="chip" data-type="contradiction">Противоречия</button>
@@ -238,57 +278,74 @@
               <tr>
                 <th style="width: 15%;">Пункт документа</th>
                 <th style="width: 15%;">Акт и статья</th>
-                <th style="width: 23%;">Дословная цитата из базы</th>
+                <th style="width: 24%;">Дословная цитата из свода</th>
                 <th style="width: 9%;">Риск</th>
-                <th style="width: 26%;">Объяснение и предлагаемая редакция</th>
-                <th style="width: 12%;">Решение юриста</th>
+                <th style="width: 25%;">Правовой комментарий и редакция</th>
+                <th style="width: 12%;">Резолюция юриста</th>
               </tr>
             </thead>
             <tbody id="findingsBody"></tbody>
           </table>
         </div>
         <div id="emptyFindingsMsg" class="empty-state hidden">
-          По выбранным фильтрам замечаний нет.
+          По выбранным критериям замечаний не обнаружено.
         </div>
       </section>
     </section>
 
     <!-- ==================== ВКЛАДКА 2: БАЗА ЗАКОНОВ ==================== -->
     <section id="tab-laws" class="tab-panel">
+      <div class="exhibit-banner exhibit-banner-compact">
+        <img
+          src="/static/assets/shakarim-logo-white.png"
+          alt=""
+          aria-hidden="true"
+          class="exhibit-watermark"
+        />
+        <div class="exhibit-banner-top">
+          <div class="exhibit-title-block">
+            <div class="section-eyebrow section-eyebrow-light">Раздел 02 · Нормативный фонд</div>
+            <h2 class="display-title display-title-light">Свод нормативных правовых актов</h2>
+            <p class="display-lead display-lead-light">Единственный источник правовых норм для экспертизы. Выберите том, чтобы открыть постатейный указатель.</p>
+          </div>
+          <div class="exhibit-banner-num" aria-hidden="true">02</div>
+        </div>
+        <div class="brandbook-section-rule brandbook-section-rule-light" aria-hidden="true">
+          <span class="bsr-line"></span>
+          <span class="bsr-dots"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
       <div class="grid-layout">
         <div class="card">
           <div class="card-header row-between">
-            <div class="card-title-row">
-              <span class="icon-badge icon-blue">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              </span>
-              <div>
-                <h2>Нормативные правовые акты в базе</h2>
-                <p class="muted small">Единственный источник норм для проверки документов. Выберите акт, чтобы открыть список статей.</p>
-              </div>
+            <div>
+              <div class="card-eyebrow">Каталог актов</div>
+              <h3>Индексированные тома в базе</h3>
             </div>
             <button type="button" id="btnReloadActs" class="btn btn-ghost btn-sm">Обновить</button>
           </div>
           <div id="actsList" class="acts-grid">
-            <p class="muted">Загрузка списка актов...</p>
+            <p class="muted">Загрузка каталога актов...</p>
           </div>
         </div>
 
         <aside class="card">
-          <div class="card-header">
-            <div class="card-title-row">
-              <span class="icon-badge icon-indigo">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              </span>
-              <div>
-                <h2>Добавить новый акт</h2>
-                <p class="muted small">PDF или DOCX (например, приказ МНВО РК)</p>
-              </div>
+          <div class="card-header row-between">
+            <div>
+              <div class="card-eyebrow">Пополнение фонда</div>
+              <h3>Добавить нормативный акт</h3>
+              <p class="muted small">Файлы PDF и DOCX (кодексы, законы, приказы МНВО РК, регламенты).</p>
             </div>
+            <img
+              src="/static/assets/shakarim-logo-blue.png"
+              alt="Shakarim University"
+              class="card-emblem-blue card-emblem-sm"
+            />
           </div>
           <form id="uploadActForm">
             <div class="form-group">
-              <label for="actDocType">Тип документа</label>
+              <label for="actDocType">Категория акта</label>
               <select id="actDocType">
                 <option value="order">Приказ МНВО РК / НПА</option>
                 <option value="law">Закон / Кодекс РК</option>
@@ -296,7 +353,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="actFileInput">Файл (PDF или DOCX)</label>
+              <label for="actFileInput">Файл документа (PDF или DOCX)</label>
               <input type="file" id="actFileInput" accept=".pdf,.docx" required />
             </div>
             <button type="submit" id="btnUploadAct" class="btn btn-primary full-width">
@@ -308,10 +365,11 @@
       </div>
 
       <!-- Список статей выбранного акта -->
-      <section id="actArticlesCard" class="card hidden" style="margin-top: 20px;">
+      <section id="actArticlesCard" class="card hidden" style="margin-top: 24px;">
         <div class="card-header row-between wrap">
           <div>
-            <h2 id="selectedActTitle">Статьи акта</h2>
+            <div class="card-eyebrow">Постатейный указатель</div>
+            <h3 id="selectedActTitle">Статьи акта</h3>
             <p id="selectedActMeta" class="muted small"></p>
           </div>
           <div class="search-box">
@@ -323,6 +381,26 @@
       </section>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="/static/assets/shakarim-logo-white.png"
+          alt="Shakarim University 1934"
+          class="footer-logo-img"
+        />
+        <span class="footer-wordmark">SHAKARIM UNIVERSITY</span>
+        <span class="footer-diamond" aria-hidden="true"></span>
+        <span class="footer-year">1934</span>
+      </div>
+      <div class="footer-meta">
+        <span>НАО «Университет имени Шакарима»</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>РК, область Абай, г. Семей, ул. Глинки, 20 «А»</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- ==================== МОДАЛЬНОЕ ОКНО ПОЛНОГО ТЕКСТА СТАТЬИ ==================== -->
   <div id="articleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalArticleTitle">
@@ -339,11 +417,11 @@
       <div class="modal-body">
         <div id="modalDeferredWarning" class="warning-banner hidden"></div>
         <div id="modalExcludedBanner" class="excluded-banner hidden">
-          Данная статья исключена из действующей редакции акта.
+          Данная статья исключена из действующей редакции нормативного акта.
         </div>
         <div id="modalArticleText" class="article-fulltext"></div>
         <details id="modalNotesSection" class="notes-details hidden">
-          <summary>История изменений и сноски (не является текстом нормы)</summary>
+          <summary>История редакций и сноски (справочно, не является текстом нормы)</summary>
           <pre id="modalNotesText" class="notes-pre"></pre>
         </details>
       </div>
@@ -359,11 +437,15 @@
     <div class="modal-backdrop" id="maskedModalBackdrop"></div>
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2>Текст, отправленный в ИИ (с маскированием ПДн)</h2>
+        <div>
+          <div class="modal-eyebrow">Протокол обезличивания</div>
+          <h2>Текст, переданный на анализ</h2>
+        </div>
         <button type="button" id="btnCloseMaskedModal" class="btn-icon" aria-label="Закрыть">✕</button>
       </div>
       <div class="modal-body" id="maskedModalBody"></div>
       <div class="modal-footer">
+        <span class="muted small">Персональные данные заменены токенами до отправки</span>
         <button type="button" id="btnCloseMaskedModalFooter" class="btn btn-secondary">Закрыть</button>
       </div>
     </div>
@@ -371,6 +453,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/static/app.js?v=2"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

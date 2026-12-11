@@ -117,8 +117,9 @@
   $("btnPreviewPii").addEventListener("click", async () => {
     const fd = buildCheckFormData();
     const btn = $("btnPreviewPii");
+    const label = btn.querySelector("span") || btn;
     btn.disabled = true;
-    btn.textContent = "Маскирование...";
+    label.textContent = "Маскирование...";
     try {
       const res = await fetch("/api/checks/preview", { method: "POST", body: fd });
       const data = await res.json();
@@ -128,7 +129,7 @@
       showToast(err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "1. Предпросмотр маскирования ПДн";
+      label.textContent = "Предпросмотр маскирования ПДн";
     }
   });
 
@@ -170,8 +171,9 @@
     e.preventDefault();
     const fd = buildCheckFormData();
     const btn = $("btnStartCheck");
+    const label = btn.querySelector("span") || btn;
     btn.disabled = true;
-    btn.textContent = "Запуск...";
+    label.textContent = "Запуск...";
     try {
       const res = await fetch("/api/checks", { method: "POST", body: fd });
       const data = await res.json();
@@ -185,7 +187,7 @@
       showToast(err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = "2. Запустить проверку";
+      label.textContent = "Запустить экспертизу";
     }
   });
 
