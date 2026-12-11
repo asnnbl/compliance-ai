@@ -560,11 +560,10 @@ def run_compliance_check(
                     use_llm = False
                     llm_res = _offline_check_clause(clause, fragments)
                 except Exception as exc:
-                    llm_res = {
-                        "status": "no_basis",
-                        "reason": f"Ошибка обращения к ИИ: {exc}",
-                        "findings": [],
-                    }
+                    # Если внешний ИИ-шлюз временно недоступен (5xx / таймаут), переключаемся на резервный анализ по базе SQLite
+                    use_llm = False
+                    mode_label = f"Резервный режим по базе SQLite (шлюз ИИ недоступен: {type(exc).__name__})"
+                    llm_res = _offline_check_clause(clause, fragments)
             else:
                 llm_res = _offline_check_clause(clause, fragments)
 

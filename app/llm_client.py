@@ -34,10 +34,12 @@ class BaseLLMProvider(ABC):
 
 
 def _extract_json_object(raw_text: str) -> Dict[str, Any]:
-    """Надёжно извлекает JSON-объект из ответа LLM (даже если он обёрнут в ```json ... ```)."""
+    """Надёжно извлекает JSON-объект из ответа LLM (включая ответы с <think>...</think> и ```json ... ```)."""
     text = (raw_text or "").strip()
     if not text:
         return {}
+    # Убираем рассуждения reasoning-моделей (например, qwen3 <think>...</think>)
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
     # Убираем markdown code fences
     fence_match = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.DOTALL)
     if fence_match:
@@ -103,6 +105,10 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         }
         with httpx.Client(timeout=120.0) as client:
             resp = client.post(url, headers=headers, json=payload)
+            if resp.status_code in (400, 422):
+                # Некоторые OpenAI-совместимые шлюзы не поддерживают response_format
+                payload.pop("response_format", None)
+                resp = client.post(url, headers=headers, json=payload)
             resp.raise_for_status()
             data = resp.json()
         content = data["choices"][0]["message"]["content"]
