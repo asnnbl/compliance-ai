@@ -133,16 +133,21 @@ def _find_exact_quote_in_db(act_substr: str, article_num: str, keyword_substr: s
     """Достаёт реальную дословную цитату из SQLite для оффлайн-проверки (без выдумывания по памяти)."""
     conn = get_connection()
     try:
-        row = conn.execute(
+        rows = conn.execute(
             """
-            SELECT a.full_text, a.article_num, act.short_name
+            SELECT a.full_text, a.article_num, act.short_name, act.title
             FROM articles a
             JOIN acts act ON act.id = a.act_id
-            WHERE a.article_num = ? AND lower(act.short_name) LIKE ? AND a.is_excluded = 0
-            LIMIT 1
+            WHERE a.article_num = ? AND a.is_excluded = 0
             """,
-            (article_num, f"%{act_substr.lower()}%"),
-        ).fetchone()
+            (article_num,),
+        ).fetchall()
+        sub = act_substr.lower()
+        row = None
+        for r in rows:
+            if sub in (r["short_name"] or "").lower() or sub in (r["title"] or "").lower():
+                row = r
+                break
         if not row:
             return "", "", ""
         full_text = row["full_text"]
@@ -680,11 +685,18 @@ def run_compliance_check(
             )
             findings_inserted += 1
 
+        risk_rows = conn.execute(
+            "SELECT risk_level, COUNT(*) AS cnt FROM findings WHERE check_id = ? GROUP BY risk_level",
+            (check_id,),
+        ).fetchall()
+        risk_counts = {r["risk_level"]: r["cnt"] for r in risk_rows}
+
         summary = {
             "mode": "llm" if use_llm else "demo_offline",
             "mode_label": mode_label,
             "total_clauses": total_clauses,
             "total_findings": findings_inserted,
+            "risk_counts": risk_counts,
             "no_basis_count": no_basis_count,
             "unverified_quotes_count": unverified_count,
             "contradictions_count": len(contradictions),

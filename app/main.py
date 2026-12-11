@@ -284,30 +284,35 @@ def list_act_articles(
 ) -> List[dict]:
     conn = get_connection()
     try:
+        rows = conn.execute(
+            """
+            SELECT id, act_id, section, chapter, article_num, article_title,
+                   has_deferred_changes, deferred_warning, is_excluded, page_start, page_end, full_text
+            FROM articles
+            WHERE act_id = ?
+            ORDER BY id
+            """,
+            (act_id,),
+        ).fetchall()
         if q and q.strip():
-            like = f"%{q.strip()}%"
-            rows = conn.execute(
-                """
-                SELECT id, act_id, section, chapter, article_num, article_title,
-                       has_deferred_changes, deferred_warning, is_excluded, page_start, page_end
-                FROM articles
-                WHERE act_id = ? AND (article_num LIKE ? OR article_title LIKE ? OR full_text LIKE ?)
-                ORDER BY id
-                """,
-                (act_id, like, like, like),
-            ).fetchall()
-        else:
-            rows = conn.execute(
-                """
-                SELECT id, act_id, section, chapter, article_num, article_title,
-                       has_deferred_changes, deferred_warning, is_excluded, page_start, page_end
-                FROM articles
-                WHERE act_id = ?
-                ORDER BY id
-                """,
-                (act_id,),
-            ).fetchall()
-        return [dict(r) for r in rows]
+            ql = q.strip().lower()
+            filtered = []
+            for r in rows:
+                if (
+                    ql in (r["article_num"] or "").lower()
+                    or ql in (r["article_title"] or "").lower()
+                    or ql in (r["full_text"] or "").lower()
+                ):
+                    d = dict(r)
+                    d.pop("full_text", None)
+                    filtered.append(d)
+            return filtered
+        res = []
+        for r in rows:
+            d = dict(r)
+            d.pop("full_text", None)
+            res.append(d)
+        return res
     finally:
         conn.close()
 

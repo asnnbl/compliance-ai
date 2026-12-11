@@ -238,8 +238,8 @@
 
     const summary = data.summary || {};
     const modeBadge = $("resultModeBadge");
-    if (summary.mode) {
-      modeBadge.textContent = summary.mode;
+    if (summary.mode_label || summary.mode) {
+      modeBadge.textContent = summary.mode_label || summary.mode;
       modeBadge.classList.remove("hidden");
     } else {
       modeBadge.classList.add("hidden");
@@ -270,11 +270,11 @@
         <div class="lbl">Низкий риск</div>
       </div>
       <div class="summary-tile">
-        <div class="num">${summary.contradictions || 0}</div>
+        <div class="num">${summary.contradictions_count ?? summary.contradictions ?? 0}</div>
         <div class="lbl">Противоречия</div>
       </div>
       <div class="summary-tile">
-        <div class="num">${summary.no_basis || 0}</div>
+        <div class="num">${summary.no_basis_count ?? summary.no_basis ?? 0}</div>
         <div class="lbl">Нет основания в базе</div>
       </div>
     `;
